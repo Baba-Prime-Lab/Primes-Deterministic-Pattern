@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" id="mainHtml">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BaBa-LnX | The Great Prime Problems</title>
     <style>
         :root { 
             --primary: #050a14; 
             --gold: #b8860b; 
-            --support-gold: #f3ba2f; /* لون دعم خاص ومشرق */
+            --support-gold: #f3ba2f;
             --silver: #c0c0c0; 
             --white-glow: #ffffff; 
             --blue-glow: #3498db; 
@@ -28,18 +29,19 @@
             background-size: cover; opacity: 0.25; z-index: -1; filter: grayscale(20%);
         }
 
-        /* شريط التنقل العلوي الجديد */
         .top-nav {
             padding: 20px;
             display: flex;
             justify-content: center;
-            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
             position: relative;
             z-index: 1000;
         }
 
         .nav-btn {
-            display: inline-block; padding: 10px 25px; border-radius: 30px; 
+            display: inline-block; padding: 9px 22px; border-radius: 30px; 
             font-weight: bold; text-decoration: none; transition: 0.3s; font-size: 0.9rem;
         }
 
@@ -61,9 +63,27 @@
             box-shadow: 0 0 25px rgba(243, 186, 47, 0.7); 
         }
 
-        .header { padding: 30px 20px 40px 20px; }
+        .lang-switcher { display: flex; gap: 6px; margin-left: 8px; }
+        .lang-btn {
+            padding: 7px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(15, 23, 42, 0.8);
+            color: #e2e8f0;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .lang-btn.active {
+            background: var(--support-gold);
+            color: black;
+            border-color: var(--support-gold);
+        }
+
+        .header { padding: 25px 20px 35px 20px; }
         .header h1 { 
-            font-size: 3.5rem; color: white;
+            font-size: 3.3rem; color: white;
             text-shadow: -2px -2px 0 var(--gold), 2px -2px 0 var(--gold), -2px 2px 0 var(--gold), 2px 2px 0 var(--gold), 0 0 30px rgba(184, 134, 11, 0.6); 
             margin-bottom: 10px; font-weight: 800;
         }
@@ -74,15 +94,15 @@
             gap: 25px;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 30px;
+            padding: 25px;
             position: relative;
             z-index: 100;
         }
 
         .proof-card {
-            background: rgba(15, 23, 42, 0.7);
+            background: rgba(15, 23, 42, 0.75);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 35px;
+            padding: 32px;
             border-radius: 15px;
             transition: 0.5s ease;
             backdrop-filter: blur(8px);
@@ -94,11 +114,11 @@
         }
         
         .card-active { cursor: pointer; }
-        .proof-card:hover { transform: translateY(-12px); background: rgba(15, 23, 42, 0.9); }
+        .proof-card:hover { transform: translateY(-10px); background: rgba(15, 23, 42, 0.92); }
 
         .status-tag {
             font-size: 0.75rem; padding: 5px 12px; border-radius: 20px;
-            display: inline-block; margin-bottom: 20px; font-weight: bold; letter-spacing: 1px;
+            display: inline-block; margin-bottom: 18px; font-weight: bold; letter-spacing: 0.8px;
         }
 
         .card-exploration { border: 2px solid #27ae60 !important; }
@@ -118,7 +138,6 @@
             to { box-shadow: 0 0 30px rgba(52, 152, 219, 0.8); }
         }
 
-        /* تنسيق بطاقة فرضية ريمان باللون الأحمر المتوهج */
         .card-riemann { border: 2px solid var(--red-glow) !important; animation: red-pulse 2s infinite alternate; }
         .tag-red { color: #fff; border: 1px solid var(--red-glow); background: rgba(231, 76, 60, 0.35); }
 
@@ -131,77 +150,130 @@
 <body>
     <div class="zeta-bg"></div>
 
-    <!-- شريط التنقل العلوي -->
     <nav class="top-nav">
-        <a href="index.html" class="nav-btn home-btn">🏠 Atlas Home</a>
-        <a href="support.html" class="nav-btn support-btn">☕ Support Research</a>
+        <a href="index.html" class="nav-btn home-btn" id="navHome">🏠 Atlas Home</a>
+        <a href="support.html" class="nav-btn support-btn" id="navSupport">☕ Support Research</a>
+        <div class="lang-switcher">
+            <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
+            <button class="lang-btn" id="btnAr" onclick="setLang('ar')">العربية</button>
+            <button class="lang-btn" id="btnFr" onclick="setLang('fr')">Français</button>
+        </div>
     </nav>
 
     <div class="header">
-        <h1>The Great Prime Problems</h1>
-        <p style="font-size: 1.3rem; opacity: 0.9; letter-spacing: 2px; color: #cbd5e1;">Part II: Deterministic Structural Proofs</p>
+        <h1 id="mainTitle">The Great Prime Problems</h1>
+        <p id="subTitle" style="font-size: 1.3rem; opacity: 0.9; letter-spacing: 1.5px; color: #cbd5e1;">Part II: Deterministic Structural Proofs</p>
     </div>
-
     <div class="proofs-grid">
-        
         <a href="exploration_lab.html" class="proof-card card-active card-exploration">
             <div>
-                <div class="status-tag tag-foundation">● FOUNDATIONAL TOOL</div>
-                <h3 style="color: #27ae60; font-size: 1.5rem;">Vertical Exploration</h3>
-                <p style="color: #e2e8f0; font-size: 0.95rem;">Architecture of prime emergence & structural convergence.</p>
+                <div class="status-tag tag-foundation" id="tag1">● FOUNDATIONAL TOOL</div>
+                <h3 style="color: #27ae60; font-size: 1.5rem;" id="t1">Vertical Exploration</h3>
+                <p style="color: #e2e8f0; font-size: 0.95rem;" id="d1">Architecture of prime emergence &amp; structural convergence.</p>
             </div>
-            <div style="margin-top: 15px; font-size: 0.8rem; color: #27ae60; font-weight: bold;">Step 1: Explore →</div>
+            <div style="margin-top: 15px; font-size: 0.85rem; color: #27ae60; font-weight: bold;" id="s1">Step 1: Explore →</div>
         </a>
 
         <a href="legendre_lab.html" class="proof-card card-active card-legendre">
             <div>
-                <div class="status-tag tag-ready">● INTERACTIVE LAB READY</div>
-                <h3 style="color: var(--gold); font-size: 1.6rem;">Legendre's Conjecture</h3>
-                <p style="color: #e2e8f0;">Deterministic proof of prime existence between squares.</p>
+                <div class="status-tag tag-ready" id="tag2">● INTERACTIVE LAB READY</div>
+                <h3 style="color: var(--gold); font-size: 1.6rem;" id="t2">Legendre's Conjecture</h3>
+                <p style="color: #e2e8f0;" id="d2">Deterministic proof of prime existence between squares.</p>
             </div>
-            <div style="margin-top: 15px; font-size: 0.8rem; color: var(--gold); font-weight: bold;">Step 2: Enter Lab →</div>
+            <div style="margin-top: 15px; font-size: 0.85rem; color: var(--gold); font-weight: bold;" id="s2">Step 2: Enter Lab →</div>
         </a>
 
         <a href="gap-proof.html" class="proof-card card-active card-eternal-gaps">
             <div>
-                <div class="status-tag tag-blue">● NEW PROOF OPEN</div>
-                <h3 style="color: var(--blue-glow); font-size: 1.5rem;">Twin Prime Conjecture</h3>
-                <p style="color: #e2e8f0; font-size: 0.95rem;">Infinitude proof via Eternal Prime Pattern recurrence.</p>
+                <div class="status-tag tag-blue" id="tag3">● NEW PROOF OPEN</div>
+                <h3 style="color: var(--blue-glow); font-size: 1.5rem;" id="t3">Twin Prime Conjecture</h3>
+                <p style="color: #e2e8f0; font-size: 0.95rem;" id="d3">Infinitude proof via Eternal Prime Pattern recurrence.</p>
             </div>
-            <div style="margin-top: 15px; font-size: 0.8rem; color: var(--blue-glow); font-weight: bold;">Step 3: Discover →</div>
+            <div style="margin-top: 15px; font-size: 0.85rem; color: var(--blue-glow); font-weight: bold;" id="s3">Step 3: Discover →</div>
         </a>
 
         <a href="GOLD.hub.html" class="proof-card card-active card-goldbach">
             <div>
-                <div class="status-tag tag-silver">● THE SILVER LIGHT</div>
-                <h3 style="color: var(--silver); font-size: 1.6rem;">Goldbach's Conjecture</h3>
-                <p style="color: #cbd5e1;">Structural symmetry: Every even integer as a sum of two primes.</p>
+                <div class="status-tag tag-silver" id="tag4">● THE SILVER LIGHT</div>
+                <h3 style="color: var(--silver); font-size: 1.6rem;" id="t4">Goldbach's Conjecture</h3>
+                <p style="color: #cbd5e1;" id="d4">Structural symmetry: Every even integer as a sum of two primes.</p>
             </div>
-            <div style="margin-top: 15px; font-size: 0.8rem; color: var(--silver); font-weight: bold;">Step 4: The Final Light →</div>
+            <div style="margin-top: 15px; font-size: 0.85rem; color: var(--silver); font-weight: bold;" id="s4">Step 4: The Final Light →</div>
         </a>
+
         <div class="proof-card card-riemann">
             <div>
-                <div class="status-tag tag-red">● BABA–MERTENS &amp; BABA–LIOUVILLE</div>
-                <h3 style="color: var(--red-glow); font-size: 1.6rem;">Riemann Hypothesis</h3>
-                <p style="color: #e2e8f0; font-size: 0.95rem;">Dual Structural Decomposition &amp; Hyper-Cancellation Observatories for M(x) &amp; L(x).</p>
+                <div class="status-tag tag-red" id="tag5">● BABA–MERTENS &amp; BABA–LIOUVILLE</div>
+                <h3 style="color: var(--red-glow); font-size: 1.6rem;" id="t5">Riemann Hypothesis</h3>
+                <p style="color: #e2e8f0; font-size: 0.95rem;" id="d5">Dual Structural Decomposition, Hyper-Cancellation &amp; Spectral Zero Symmetry.</p>
             </div>
             <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-                <a href="baba_mertens_hub.html" style="flex: 1; min-width: 120px; padding: 10px 12px; border-radius: 8px; background: rgba(231, 76, 60, 0.25); border: 1px solid #e74c3c; color: #ff7979; font-weight: bold; font-size: 0.85rem; text-decoration: none; text-align: center; transition: 0.3s;" onmouseover="this.style.background='#e74c3c'; this.style.color='white';" onmouseout="this.style.background='rgba(231, 76, 60, 0.25)'; this.style.color='#ff7979';">
+                <a href="baba_mertens_hub.html" id="btnMertens" style="flex: 1; min-width: 115px; padding: 10px 10px; border-radius: 8px; background: rgba(231, 76, 60, 0.25); border: 1px solid #e74c3c; color: #ff7979; font-weight: bold; font-size: 0.85rem; text-decoration: none; text-align: center; transition: 0.3s;" onmouseover="this.style.background='#e74c3c'; this.style.color='white';" onmouseout="this.style.background='rgba(231, 76, 60, 0.25)'; this.style.color='#ff7979';">
                     🧭 Mertens Lab →
                 </a>
-                <a href="baba_liouville_hub.html" style="flex: 1; min-width: 120px; padding: 10px 12px; border-radius: 8px; background: rgba(168, 85, 247, 0.25); border: 1px solid #a855f7; color: #d8b4fe; font-weight: bold; font-size: 0.85rem; text-decoration: none; text-align: center; transition: 0.3s;" onmouseover="this.style.background='#a855f7'; this.style.color='white';" onmouseout="this.style.background='rgba(168, 85, 247, 0.25)'; this.style.color='#d8b4fe';">
+                <a href="baba_liouville_hub.html" id="btnLiouville" style="flex: 1; min-width: 115px; padding: 10px 10px; border-radius: 8px; background: rgba(168, 85, 247, 0.25); border: 1px solid #a855f7; color: #d8b4fe; font-weight: bold; font-size: 0.85rem; text-decoration: none; text-align: center; transition: 0.3s;" onmouseover="this.style.background='#a855f7'; this.style.color='white';" onmouseout="this.style.background='rgba(168, 85, 247, 0.25)'; this.style.color='#d8b4fe';">
                     ⚡ Liouville Lab →
+                </a>
+                <a href="zero_resonance_pro.html" id="btnZeroSym" style="flex: 1 1 100%; padding: 10px 12px; border-radius: 8px; background: rgba(243, 186, 47, 0.2); border: 1px solid #f3ba2f; color: #fde047; font-weight: bold; font-size: 0.88rem; text-decoration: none; text-align: center; transition: 0.3s;" onmouseover="this.style.background='#f3ba2f'; this.style.color='black';" onmouseout="this.style.background='rgba(243, 186, 47, 0.2)'; this.style.color='#fde047';">
+                    ✨ Zero Symmetry →
                 </a>
             </div>
         </div>
-
-
     </div>
 
-    <footer style="margin-top: 80px; padding-bottom: 40px; opacity: 0.6; font-size: 0.9rem;">
-        Albaba & Baba Research | Phase II
+    <footer id="footerTxt" style="margin-top: 60px; padding-bottom: 35px; opacity: 0.7; font-size: 0.9rem;">
+        Mohammed Kamel Ali Albaba Research | Phase II
     </footer>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fbb89bacfb924294a45ac3d2ab039a9d"}'></script><!-- End Cloudflare Web Analytics -->
 
+<script>
+const I18N = {
+  en: {
+    dir: "ltr", navHome: "🏠 Atlas Home", navSupport: "☕ Support Research",
+    mainTitle: "The Great Prime Problems", subTitle: "Part II: Deterministic Structural Proofs",
+    tag1: "● FOUNDATIONAL TOOL", t1: "Vertical Exploration", d1: "Architecture of prime emergence & structural convergence.", s1: "Step 1: Explore →",
+    tag2: "● INTERACTIVE LAB READY", t2: "Legendre's Conjecture", d2: "Deterministic proof of prime existence between squares.", s2: "Step 2: Enter Lab →",
+    tag3: "● NEW PROOF OPEN", t3: "Twin Prime Conjecture", d3: "Infinitude proof via Eternal Prime Pattern recurrence.", s3: "Step 3: Discover →",
+    tag4: "● THE SILVER LIGHT", t4: "Goldbach's Conjecture", d4: "Structural symmetry: Every even integer as a sum of two primes.", s4: "Step 4: The Final Light →",
+    tag5: "● BABA–MERTENS & BABA–LIOUVILLE", t5: "Riemann Hypothesis", d5: "Dual Structural Decomposition, Hyper-Cancellation & Spectral Zero Symmetry.",
+    btnMertens: "🧭 Mertens Lab →", btnLiouville: "⚡ Liouville Lab →", btnZeroSym: "✨ Zero Symmetry →",
+    footerTxt: "Mohammed Kamel Ali Albaba Research | Phase II"
+  },
+  ar: {
+    dir: "rtl", navHome: "🏠 الرئيسية (الأطلس)", navSupport: "☕ دعم الأبحاث",
+    mainTitle: "المسائل الكبرى للأعداد الأولية", subTitle: "الجزء الثاني: البراهين البنيوية الحتمية",
+    tag1: "● الأداة التأسيسية", t1: "الاستكشاف الرأسي", d1: "بنية نشوء الأعداد الأولية والتقارب الهندسي للجداول.", s1: "الخطوة 1: استكشف ←",
+    tag2: "● المختبر التفاعلي جاهز", t2: "حدسية ليجاندر", d2: "البرهان الحتمي لوجود الأعداد الأولية بين المربعات.", s2: "الخطوة 2: ادخل المختبر ←",
+    tag3: "● برهان جديد مفتوح", t3: "حدسية التوائم الأولية", d3: "برهان اللانهائية عبر تكرار النمط الأبدي للأوليات.", s3: "الخطوة 3: اكتشف ←",
+    tag4: "● النور الفضي", t4: "حدسية غولدباخ", d4: "التناظر البنيوي: كل عدد زوجي كمجموع عددين أوليين.", s4: "الخطوة 4: النور الختامي ←",
+    tag5: "● بابا–ميرتنز وبابا–ليوفيل", t5: "فرضية ريمان", d5: "التفكيك البنيوي المزدوج، التصفير الخارق، وتماثل الأصفار الطيفي.",
+    btnMertens: "🧭 مختبر ميرتنز ←", btnLiouville: "⚡ مختبر ليوفيل ←", btnZeroSym: "✨ تماثل الأصفار ←",
+    footerTxt: "أبحاث محمد كامل علي البابا | المرحلة الثانية"
+  },
+  fr: {
+    dir: "ltr", navHome: "🏠 Accueil Atlas", navSupport: "☕ Soutenir la Recherche",
+    mainTitle: "Les Grands Problèmes des Nombres Premiers", subTitle: "Partie II : Preuves Structurelles Déterministes",
+    tag1: "● OUTIL FONDAMENTAL", t1: "Exploration Verticale", d1: "Architecture de l'émergence des premiers et convergence structurelle.", s1: "Étape 1 : Explorer →",
+    tag2: "● LABORATOIRE INTERACTIF", t2: "Conjecture de Legendre", d2: "Preuve déterministe de l'existence de premiers entre deux carrés.", s2: "Étape 2 : Entrer →",
+    tag3: "● NOUVELLE PREUVE", t3: "Conjecture des Premiers Jumeaux", d3: "Preuve d'infinité via la récurrence du motif éternel.", s3: "Étape 3 : Découvrir →",
+    tag4: "● LA LUMIÈRE D'ARGENT", t4: "Conjecture de Goldbach", d4: "Symétrie structurelle : tout entier pair est somme de deux premiers.", s4: "Étape 4 : La Lumière Finale →",
+    tag5: "● BABA–MERTENS & BABA–LIOUVILLE", t5: "Hypothèse de Riemann", d5: "Décomposition structurelle duale, hyper-annulation et symétrie des zéros.",
+    btnMertens: "🧭 Labo Mertens →", btnLiouville: "⚡ Labo Liouville →", btnZeroSym: "✨ Symétrie des Zéros →",
+    footerTxt: "Recherche Mohammed Kamel Ali Albaba | Phase II"
+  }
+};
+
+function setLang(lang) {
+  const t = I18N[lang];
+  document.getElementById('mainHtml').setAttribute('lang', lang);
+  document.getElementById('mainHtml').setAttribute('dir', t.dir);
+  ['btnEn', 'btnAr', 'btnFr'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById('btn' + lang.charAt(0).toUpperCase() + lang.slice(1)).classList.add('active');
+  Object.keys(t).forEach(k => {
+    if (k !== 'dir' && document.getElementById(k)) document.getElementById(k).innerText = t[k];
+  });
+}
+window.onload = () => setLang('en');
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://cloudflareinsights.com' data-cf-beacon='{"token": "fbb89bacfb924294a45ac3d2ab039a9d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
